@@ -10,6 +10,7 @@ import { Colors } from '../constants/colors';
 import { validateSplits, buildEqualSplits } from '../utils/split';
 import { formatCurrency } from '../utils/currency';
 import InitialIcon from '../components/common/InitialIcon';
+import { rs, rp } from '../utils/responsive';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'SplitConfig'>;
 
@@ -84,7 +85,7 @@ export default function SplitConfigScreen({ route, navigation }: Props) {
         if (!member) return null;
         return (
           <View key={split.memberId} style={styles.splitRow}>
-            <InitialIcon name={member.name} color={member.color} size={38} />
+            <InitialIcon name={member.name} color={member.color} size={rp(38)} />
             <Text style={styles.memberName}>{member.name}</Text>
             {splitType === 'equal' ? (
               <Text style={styles.equalValue}>
@@ -116,39 +117,39 @@ export default function SplitConfigScreen({ route, navigation }: Props) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
-  content: { padding: 20, gap: 12, paddingBottom: 40 },
-  typeRow: { flexDirection: 'row', gap: 8 },
+  content: { padding: rp(20), gap: rp(12), paddingBottom: rp(40) },
+  typeRow: { flexDirection: 'row', gap: rp(8) },
   typeChip: {
-    flex: 1, padding: 10, borderRadius: 10,
+    flex: 1, padding: rp(10), borderRadius: rp(10),
     backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, alignItems: 'center',
   },
   typeChipActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
-  typeLabel: { fontSize: 15, fontWeight: '600', color: Colors.textSecondary },
+  typeLabel: { fontSize: rs(15), fontWeight: '600', color: Colors.textSecondary },
   typeLabelActive: { color: '#FFF' },
   totalBar: {
-    flexDirection: 'row', alignItems: 'center', gap: 6,
-    backgroundColor: Colors.surface, borderRadius: 10, padding: 12,
+    flexDirection: 'row', alignItems: 'center', gap: rp(6),
+    backgroundColor: Colors.surface, borderRadius: rp(10), padding: rp(12),
   },
-  totalLabel: { fontSize: 13, color: Colors.textSecondary, flex: 1 },
-  totalValue: { fontSize: 16, fontWeight: '700', color: Colors.success },
+  totalLabel: { fontSize: rs(13), color: Colors.textSecondary, flex: 1 },
+  totalValue: { fontSize: rs(16), fontWeight: '700', color: Colors.success },
   totalError: { color: Colors.danger },
-  totalTarget: { fontSize: 13, color: Colors.textSecondary },
+  totalTarget: { fontSize: rs(13), color: Colors.textSecondary },
   splitRow: {
-    flexDirection: 'row', alignItems: 'center', gap: 12,
-    backgroundColor: Colors.surface, borderRadius: 12, padding: 14,
+    flexDirection: 'row', alignItems: 'center', gap: rp(12),
+    backgroundColor: Colors.surface, borderRadius: rp(12), padding: rp(14),
   },
-  memberName: { fontSize: 15, color: Colors.text, flex: 1 },
-  equalValue: { fontSize: 15, fontWeight: '600', color: Colors.primary },
-  inputWrapper: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  memberName: { fontSize: rs(15), color: Colors.text, flex: 1 },
+  equalValue: { fontSize: rs(15), fontWeight: '600', color: Colors.primary },
+  inputWrapper: { flexDirection: 'row', alignItems: 'center', gap: rp(4) },
   valueInput: {
-    backgroundColor: Colors.background, borderRadius: 8, padding: 8,
-    fontSize: 16, color: Colors.text, minWidth: 80, textAlign: 'right',
+    backgroundColor: Colors.background, borderRadius: rp(8), padding: rp(8),
+    fontSize: rs(16), color: Colors.text, minWidth: rp(80), textAlign: 'right',
     borderWidth: 1, borderColor: Colors.border,
   },
-  unit: { fontSize: 14, color: Colors.textSecondary, width: 24 },
+  unit: { fontSize: rs(14), color: Colors.textSecondary, width: rp(24) },
   saveBtn: {
-    backgroundColor: Colors.primary, borderRadius: 14, padding: 16,
-    alignItems: 'center', marginTop: 8,
+    backgroundColor: Colors.primary, borderRadius: rp(14), padding: rp(16),
+    alignItems: 'center', marginTop: rp(8),
   },
-  saveBtnText: { fontSize: 17, fontWeight: '700', color: '#FFF' },
+  saveBtnText: { fontSize: rs(17), fontWeight: '700', color: '#FFF' },
 });

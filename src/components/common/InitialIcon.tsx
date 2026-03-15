@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { extractInitials, getContrastTextColor } from '../../utils/initialIcon';
+import { rp } from '../../utils/responsive';
 
 interface Props {
   name: string;
@@ -8,7 +9,7 @@ interface Props {
   size?: number;
 }
 
-export default function InitialIcon({ name, color, size = 40 }: Props) {
+export default function InitialIcon({ name, color, size = rp(40) }: Props) {
   const initials = extractInitials(name);
   const textColor = getContrastTextColor(color);
   const fontSize = size * 0.38;

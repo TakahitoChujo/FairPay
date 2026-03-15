@@ -3,9 +3,15 @@ import * as ExpoSharing from 'expo-sharing';
 import { Member, Transfer } from '../types';
 import { formatCurrency } from './currency';
 
+const NOTE_MAX_LENGTH = 100;
+
+function sanitizeNote(note: string): string {
+  return note.trim().slice(0, NOTE_MAX_LENGTH);
+}
+
 export function buildPayPayUrl(amount: number, note?: string): string {
   const params = new URLSearchParams({ amount: String(Math.round(amount)) });
-  if (note) params.append('note', note);
+  if (note) params.append('note', sanitizeNote(note));
   return `paypay://pay?${params.toString()}`;
 }
 

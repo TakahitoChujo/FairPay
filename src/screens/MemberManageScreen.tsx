@@ -8,13 +8,15 @@ import { useGroupStore } from '../store/groupStore';
 import { useExpenseStore } from '../store/expenseStore';
 import { Colors } from '../constants/colors';
 import InitialIcon from '../components/common/InitialIcon';
+import { rs, rp } from '../utils/responsive';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'MemberManage'>;
 
 export default function MemberManageScreen({ route }: Props) {
   const { groupId } = route.params;
   const group = useGroupStore((s) => s.groups.find((g) => g.id === groupId));
-  const expenses = useExpenseStore((s) => s.expenses.filter((e) => e.groupId === groupId));
+  const allExpenses = useExpenseStore((s) => s.expenses);
+  const expenses = allExpenses.filter((e) => e.groupId === groupId);
   const addMember = useGroupStore((s) => s.addMember);
   const removeMember = useGroupStore((s) => s.removeMember);
   const updateMember = useGroupStore((s) => s.updateMember);
@@ -63,6 +65,7 @@ export default function MemberManageScreen({ route }: Props) {
           onChangeText={setNewName}
           returnKeyType="done"
           onSubmitEditing={handleAdd}
+          maxLength={30}
         />
         <TouchableOpacity style={styles.addBtn} onPress={handleAdd}>
           <Text style={styles.addBtnText}>追加</Text>
@@ -75,7 +78,7 @@ export default function MemberManageScreen({ route }: Props) {
         contentContainerStyle={styles.list}
         renderItem={({ item: member }) => (
           <View style={styles.memberCard}>
-            <InitialIcon name={member.name} color={member.color} size={42} />
+            <InitialIcon name={member.name} color={member.color} size={rp(42)} />
             {editingId === member.id ? (
               <TextInput
                 style={styles.editInput}
@@ -84,6 +87,7 @@ export default function MemberManageScreen({ route }: Props) {
                 onBlur={() => handleEditSave(member.id)}
                 onSubmitEditing={() => handleEditSave(member.id)}
                 autoFocus
+                maxLength={30}
               />
             ) : (
               <TouchableOpacity
@@ -109,31 +113,31 @@ export default function MemberManageScreen({ route }: Props) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
-  addRow: { flexDirection: 'row', gap: 8, padding: 16, backgroundColor: Colors.surface, borderBottomWidth: 1, borderBottomColor: Colors.border },
+  addRow: { flexDirection: 'row', gap: rp(8), padding: rp(16), backgroundColor: Colors.surface, borderBottomWidth: 1, borderBottomColor: Colors.border },
   input: {
-    flex: 1, backgroundColor: Colors.background, borderRadius: 10, padding: 12,
-    fontSize: 15, color: Colors.text, borderWidth: 1, borderColor: Colors.border,
+    flex: 1, backgroundColor: Colors.background, borderRadius: rp(10), padding: rp(12),
+    fontSize: rs(15), color: Colors.text, borderWidth: 1, borderColor: Colors.border,
   },
   addBtn: {
-    backgroundColor: Colors.primary, borderRadius: 10, paddingHorizontal: 16, justifyContent: 'center',
+    backgroundColor: Colors.primary, borderRadius: rp(10), paddingHorizontal: rp(16), justifyContent: 'center',
   },
-  addBtnText: { color: '#FFF', fontWeight: '700', fontSize: 15 },
-  list: { padding: 16, gap: 10 },
+  addBtnText: { color: '#FFF', fontWeight: '700', fontSize: rs(15) },
+  list: { padding: rp(16), gap: rp(10) },
   memberCard: {
-    backgroundColor: Colors.surface, borderRadius: 12, padding: 14,
-    flexDirection: 'row', alignItems: 'center', gap: 12,
+    backgroundColor: Colors.surface, borderRadius: rp(12), padding: rp(14),
+    flexDirection: 'row', alignItems: 'center', gap: rp(12),
     shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 4, shadowOffset: { width: 0, height: 1 },
     elevation: 1,
   },
   nameArea: { flex: 1 },
-  memberName: { fontSize: 16, fontWeight: '600', color: Colors.text },
-  editHint: { fontSize: 11, color: Colors.textDisabled, marginTop: 2 },
+  memberName: { fontSize: rs(16), fontWeight: '600', color: Colors.text },
+  editHint: { fontSize: rs(11), color: Colors.textDisabled, marginTop: rp(2) },
   editInput: {
-    flex: 1, fontSize: 16, color: Colors.text, borderBottomWidth: 1.5, borderBottomColor: Colors.primary, paddingVertical: 2,
+    flex: 1, fontSize: rs(16), color: Colors.text, borderBottomWidth: 1.5, borderBottomColor: Colors.primary, paddingVertical: rp(2),
   },
   removeBtn: {
-    backgroundColor: Colors.dangerLight, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 6,
+    backgroundColor: Colors.dangerLight, borderRadius: rp(8), paddingHorizontal: rp(12), paddingVertical: rp(6),
   },
   removeBtnDisabled: { opacity: 0.4 },
-  removeBtnText: { color: Colors.danger, fontWeight: '600', fontSize: 13 },
+  removeBtnText: { color: Colors.danger, fontWeight: '600', fontSize: rs(13) },
 });

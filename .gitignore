@@ -39,3 +39,11 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# build artifacts
+build/
+
+# dev screenshots
+image.png
+image copy.png
+image copy 2.png

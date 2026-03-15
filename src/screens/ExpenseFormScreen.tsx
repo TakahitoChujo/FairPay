@@ -11,6 +11,7 @@ import { CURRENCIES } from '../constants/currencies';
 import { CATEGORIES } from '../constants/categories';
 import { buildEqualSplits, convertSplitsToAmounts } from '../utils/split';
 import InitialIcon from '../components/common/InitialIcon';
+import { rs, rp } from '../utils/responsive';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'ExpenseForm'>;
 
@@ -75,30 +76,29 @@ export default function ExpenseFormScreen({ route, navigation }: Props) {
         placeholderTextColor={Colors.textDisabled}
         value={title}
         onChangeText={setTitle}
+        maxLength={100}
       />
 
       <Text style={styles.label}>金額</Text>
-      <View style={styles.amountRow}>
-        <TextInput
-          style={[styles.input, styles.amountInput]}
-          placeholder="0"
-          placeholderTextColor={Colors.textDisabled}
-          value={amount}
-          onChangeText={setAmount}
-          keyboardType="decimal-pad"
-        />
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.currencyScroll}>
-          {CURRENCIES.slice(0, 6).map((c) => (
-            <TouchableOpacity
-              key={c.code}
-              style={[styles.chip, currency === c.code && styles.chipActive]}
-              onPress={() => setCurrency(c.code)}
-            >
-              <Text style={[styles.chipText, currency === c.code && styles.chipTextActive]}>{c.code}</Text>
-            </TouchableOpacity>
-          ))}
-        </ScrollView>
-      </View>
+      <TextInput
+        style={[styles.input, styles.amountInput]}
+        placeholder="0"
+        placeholderTextColor={Colors.textDisabled}
+        value={amount}
+        onChangeText={setAmount}
+        keyboardType="decimal-pad"
+      />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.currencyScroll}>
+        {CURRENCIES.slice(0, 6).map((c) => (
+          <TouchableOpacity
+            key={c.code}
+            style={[styles.chip, currency === c.code && styles.chipActive]}
+            onPress={() => setCurrency(c.code)}
+          >
+            <Text style={[styles.chipText, currency === c.code && styles.chipTextActive]}>{c.code}</Text>
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
 
       <Text style={styles.label}>カテゴリ</Text>
       <View style={styles.categoryGrid}>
@@ -122,7 +122,7 @@ export default function ExpenseFormScreen({ route, navigation }: Props) {
             style={[styles.memberChip, paidBy === m.id && styles.memberChipActive]}
             onPress={() => setPaidBy(m.id)}
           >
-            <InitialIcon name={m.name} color={m.color} size={32} />
+            <InitialIcon name={m.name} color={m.color} size={rp(32)} />
             <Text style={[styles.memberName, paidBy === m.id && styles.memberNameActive]}>{m.name}</Text>
           </TouchableOpacity>
         ))}
@@ -144,50 +144,49 @@ export default function ExpenseFormScreen({ route, navigation }: Props) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
-  content: { padding: 20, gap: 8, paddingBottom: 40 },
-  label: { fontSize: 13, fontWeight: '600', color: Colors.textSecondary, marginTop: 12, marginBottom: 4 },
+  content: { padding: rp(20), gap: rp(8), paddingBottom: rp(40) },
+  label: { fontSize: rs(13), fontWeight: '600', color: Colors.textSecondary, marginTop: rp(12), marginBottom: rp(4) },
   input: {
-    backgroundColor: Colors.surface, borderRadius: 10, padding: 14,
-    fontSize: 16, color: Colors.text, borderWidth: 1, borderColor: Colors.border,
+    backgroundColor: Colors.surface, borderRadius: rp(10), padding: rp(14),
+    fontSize: rs(16), color: Colors.text, borderWidth: 1, borderColor: Colors.border,
   },
-  amountRow: { flexDirection: 'row', gap: 8, alignItems: 'center' },
-  amountInput: { flex: 1 },
-  currencyScroll: { maxHeight: 44 },
+  amountInput: { },
+  currencyScroll: { maxHeight: rp(44), marginBottom: rp(4) },
   chip: {
-    borderRadius: 20, paddingHorizontal: 12, paddingVertical: 8,
-    backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, marginRight: 6,
+    borderRadius: rp(20), paddingHorizontal: rp(12), paddingVertical: rp(8),
+    backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border, marginRight: rp(6),
   },
   chipActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
-  chipText: { fontSize: 13, color: Colors.textSecondary, fontWeight: '600' },
+  chipText: { fontSize: rs(13), color: Colors.textSecondary, fontWeight: '600' },
   chipTextActive: { color: '#FFF' },
-  categoryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  categoryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: rp(8) },
   catChip: {
-    flexDirection: 'row', alignItems: 'center', gap: 4,
-    borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8,
+    flexDirection: 'row', alignItems: 'center', gap: rp(4),
+    borderRadius: rp(10), paddingHorizontal: rp(12), paddingVertical: rp(8),
     backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border,
   },
   catChipActive: { backgroundColor: Colors.primaryLight, borderColor: Colors.primary },
-  catEmoji: { fontSize: 16 },
-  catLabel: { fontSize: 13, color: Colors.textSecondary },
+  catEmoji: { fontSize: rs(16) },
+  catLabel: { fontSize: rs(13), color: Colors.textSecondary },
   catLabelActive: { color: Colors.primary, fontWeight: '600' },
-  memberRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  memberRow: { flexDirection: 'row', flexWrap: 'wrap', gap: rp(10) },
   memberChip: {
-    alignItems: 'center', padding: 10, borderRadius: 12,
+    alignItems: 'center', padding: rp(10), borderRadius: rp(12),
     backgroundColor: Colors.surface, borderWidth: 2, borderColor: 'transparent',
   },
   memberChipActive: { borderColor: Colors.primary, backgroundColor: Colors.primaryLight },
-  memberName: { fontSize: 12, color: Colors.textSecondary, marginTop: 4 },
+  memberName: { fontSize: rs(12), color: Colors.textSecondary, marginTop: rp(4) },
   memberNameActive: { color: Colors.primary, fontWeight: '600' },
   splitBtn: {
-    backgroundColor: Colors.surface, borderRadius: 12, padding: 14,
+    backgroundColor: Colors.surface, borderRadius: rp(12), padding: rp(14),
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    borderWidth: 1, borderColor: Colors.border, marginTop: 8,
+    borderWidth: 1, borderColor: Colors.border, marginTop: rp(8),
   },
-  splitBtnText: { fontSize: 15, fontWeight: '600', color: Colors.text },
-  splitBtnSub: { fontSize: 13, color: Colors.textSecondary },
+  splitBtnText: { fontSize: rs(15), fontWeight: '600', color: Colors.text },
+  splitBtnSub: { fontSize: rs(13), color: Colors.textSecondary },
   saveBtn: {
-    backgroundColor: Colors.primary, borderRadius: 14, padding: 16,
-    alignItems: 'center', marginTop: 16,
+    backgroundColor: Colors.primary, borderRadius: rp(14), padding: rp(16),
+    alignItems: 'center', marginTop: rp(16),
   },
-  saveBtnText: { fontSize: 17, fontWeight: '700', color: '#FFF' },
+  saveBtnText: { fontSize: rs(17), fontWeight: '700', color: '#FFF' },
 });

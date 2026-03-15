@@ -11,13 +11,15 @@ import { formatCurrency } from '../utils/currency';
 import { getCategoryInfo } from '../constants/categories';
 import InitialIcon from '../components/common/InitialIcon';
 import EmptyState from '../components/common/EmptyState';
+import { rs, rp } from '../utils/responsive';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GroupDetail'>;
 
 export default function GroupDetailScreen({ route, navigation }: Props) {
   const { groupId } = route.params;
   const group = useGroupStore((s) => s.groups.find((g) => g.id === groupId));
-  const expenses = useExpenseStore((s) => s.expenses.filter((e) => e.groupId === groupId));
+  const allExpenses = useExpenseStore((s) => s.expenses);
+  const expenses = allExpenses.filter((e) => e.groupId === groupId);
   const deleteExpense = useExpenseStore((s) => s.deleteExpense);
 
   useLayoutEffect(() => {
@@ -96,7 +98,7 @@ export default function GroupDetailScreen({ route, navigation }: Props) {
                   <Text style={styles.expenseTitle}>{expense.title}</Text>
                   {paidByMember && (
                     <View style={styles.paidByRow}>
-                      <InitialIcon name={paidByMember.name} color={paidByMember.color} size={18} />
+                      <InitialIcon name={paidByMember.name} color={paidByMember.color} size={rp(18)} />
                       <Text style={styles.paidByName}>{paidByMember.name}が支払い</Text>
                     </View>
                   )}
@@ -125,40 +127,40 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   summary: {
     flexDirection: 'row', backgroundColor: Colors.surface,
-    padding: 16, borderBottomWidth: 1, borderBottomColor: Colors.border,
+    padding: rp(16), borderBottomWidth: 1, borderBottomColor: Colors.border,
   },
   summaryItem: { flex: 1, alignItems: 'center' },
-  summaryLabel: { fontSize: 11, color: Colors.textSecondary },
-  summaryValue: { fontSize: 17, fontWeight: '700', color: Colors.text, marginTop: 2 },
+  summaryLabel: { fontSize: rs(11), color: Colors.textSecondary },
+  summaryValue: { fontSize: rs(17), fontWeight: '700', color: Colors.text, marginTop: rp(2) },
   actions: {
-    flexDirection: 'row', padding: 12, gap: 8,
+    flexDirection: 'row', padding: rp(12), gap: rp(8),
     backgroundColor: Colors.surface, borderBottomWidth: 1, borderBottomColor: Colors.border,
   },
   actionBtn: {
-    flex: 1, alignItems: 'center', padding: 10,
-    backgroundColor: Colors.primaryLight, borderRadius: 10,
+    flex: 1, alignItems: 'center', padding: rp(10),
+    backgroundColor: Colors.primaryLight, borderRadius: rp(10),
   },
-  actionEmoji: { fontSize: 20 },
-  actionLabel: { fontSize: 12, color: Colors.primary, fontWeight: '600', marginTop: 2 },
-  list: { padding: 16, gap: 10, paddingBottom: 100 },
+  actionEmoji: { fontSize: rs(20) },
+  actionLabel: { fontSize: rs(12), color: Colors.primary, fontWeight: '600', marginTop: rp(2) },
+  list: { padding: rp(16), gap: rp(10), paddingBottom: rp(100) },
   expenseCard: {
-    backgroundColor: Colors.surface, borderRadius: 12, padding: 14,
+    backgroundColor: Colors.surface, borderRadius: rp(12), padding: rp(14),
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 6, shadowOffset: { width: 0, height: 1 },
     elevation: 1,
   },
-  expenseLeft: { flexDirection: 'row', alignItems: 'center', gap: 12, flex: 1 },
-  catEmoji: { fontSize: 24 },
-  expenseTitle: { fontSize: 15, fontWeight: '600', color: Colors.text },
-  paidByRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 3 },
-  paidByName: { fontSize: 12, color: Colors.textSecondary },
-  expenseAmount: { fontSize: 16, fontWeight: '700', color: Colors.text },
+  expenseLeft: { flexDirection: 'row', alignItems: 'center', gap: rp(12), flex: 1 },
+  catEmoji: { fontSize: rs(24) },
+  expenseTitle: { fontSize: rs(15), fontWeight: '600', color: Colors.text },
+  paidByRow: { flexDirection: 'row', alignItems: 'center', gap: rp(4), marginTop: rp(3) },
+  paidByName: { fontSize: rs(12), color: Colors.textSecondary },
+  expenseAmount: { fontSize: rs(16), fontWeight: '700', color: Colors.text },
   fab: {
-    position: 'absolute', bottom: 28, right: 24,
-    width: 56, height: 56, borderRadius: 28, backgroundColor: Colors.primary,
+    position: 'absolute', bottom: rp(28), right: rp(24),
+    width: rp(56), height: rp(56), borderRadius: rp(56) / 2, backgroundColor: Colors.primary,
     alignItems: 'center', justifyContent: 'center',
     shadowColor: Colors.primary, shadowOpacity: 0.4, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
     elevation: 6,
   },
-  fabText: { fontSize: 28, color: '#FFF', lineHeight: 32 },
+  fabText: { fontSize: rs(28), color: '#FFF', lineHeight: rp(32) },
 });

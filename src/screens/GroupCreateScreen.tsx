@@ -7,6 +7,7 @@ import { RootStackParamList } from '../types';
 import { useGroupStore } from '../store/groupStore';
 import { Colors } from '../constants/colors';
 import { CURRENCIES } from '../constants/currencies';
+import { rs, rp } from '../utils/responsive';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'GroupCreate'>;
 
@@ -48,6 +49,7 @@ export default function GroupCreateScreen({ navigation }: Props) {
         value={name}
         onChangeText={setName}
         returnKeyType="next"
+        maxLength={50}
       />
 
       <Text style={styles.label}>基軸通貨</Text>
@@ -74,6 +76,7 @@ export default function GroupCreateScreen({ navigation }: Props) {
             placeholderTextColor={Colors.textDisabled}
             value={m}
             onChangeText={(v) => updateMember(i, v)}
+            maxLength={30}
           />
           {members.length > 2 && (
             <TouchableOpacity onPress={() => removeMemberField(i)} style={styles.removeBtn}>
@@ -95,30 +98,30 @@ export default function GroupCreateScreen({ navigation }: Props) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
-  content: { padding: 20, gap: 8, paddingBottom: 40 },
-  label: { fontSize: 13, fontWeight: '600', color: Colors.textSecondary, marginTop: 12, marginBottom: 4 },
+  content: { padding: rp(20), gap: rp(8), paddingBottom: rp(40) },
+  label: { fontSize: rs(13), fontWeight: '600', color: Colors.textSecondary, marginTop: rp(12), marginBottom: rp(4) },
   input: {
-    backgroundColor: Colors.surface, borderRadius: 10, padding: 14,
-    fontSize: 16, color: Colors.text, borderWidth: 1, borderColor: Colors.border,
+    backgroundColor: Colors.surface, borderRadius: rp(10), padding: rp(14),
+    fontSize: rs(16), color: Colors.text, borderWidth: 1, borderColor: Colors.border,
   },
-  currencyRow: { marginBottom: 4 },
+  currencyRow: { marginBottom: rp(4) },
   currencyChip: {
-    borderRadius: 20, paddingHorizontal: 14, paddingVertical: 8,
+    borderRadius: rp(20), paddingHorizontal: rp(14), paddingVertical: rp(8),
     backgroundColor: Colors.surface, borderWidth: 1, borderColor: Colors.border,
-    marginRight: 8,
+    marginRight: rp(8),
   },
   currencyChipActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
-  currencyText: { fontSize: 14, color: Colors.textSecondary, fontWeight: '600' },
+  currencyText: { fontSize: rs(14), color: Colors.textSecondary, fontWeight: '600' },
   currencyTextActive: { color: '#FFF' },
-  memberRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  memberRow: { flexDirection: 'row', alignItems: 'center', gap: rp(8) },
   memberInput: { flex: 1 },
-  removeBtn: { padding: 8 },
-  removeBtnText: { fontSize: 16, color: Colors.danger },
-  addMemberBtn: { padding: 12, alignItems: 'center' },
-  addMemberText: { fontSize: 15, color: Colors.primary, fontWeight: '600' },
+  removeBtn: { padding: rp(8) },
+  removeBtnText: { fontSize: rs(16), color: Colors.danger },
+  addMemberBtn: { padding: rp(12), alignItems: 'center' },
+  addMemberText: { fontSize: rs(15), color: Colors.primary, fontWeight: '600' },
   createBtn: {
-    backgroundColor: Colors.primary, borderRadius: 14, padding: 16,
-    alignItems: 'center', marginTop: 16,
+    backgroundColor: Colors.primary, borderRadius: rp(14), padding: rp(16),
+    alignItems: 'center', marginTop: rp(16),
   },
-  createBtnText: { fontSize: 17, fontWeight: '700', color: '#FFF' },
+  createBtnText: { fontSize: rs(17), fontWeight: '700', color: '#FFF' },
 });

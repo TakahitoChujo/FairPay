@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { ExpenseCategory } from '../../types';
 import { getCategoryInfo } from '../../constants/categories';
 import { Colors } from '../../constants/colors';
+import { rs, rp } from '../../utils/responsive';
 
 interface Props {
   category: ExpenseCategory;
@@ -23,11 +24,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: Colors.primaryLight,
-    borderRadius: 12,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    gap: 3,
+    borderRadius: rp(12),
+    paddingHorizontal: rp(8),
+    paddingVertical: rp(3),
+    gap: rp(3),
   },
-  emoji: { fontSize: 12 },
-  label: { fontSize: 11, color: Colors.primary, fontWeight: '600' },
+  emoji: { fontSize: rs(12) },
+  label: { fontSize: rs(11), color: Colors.primary, fontWeight: '600' },
 });

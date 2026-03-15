@@ -10,6 +10,7 @@ import { formatCurrency } from '../utils/currency';
 import { buildLineShareText } from '../utils/deeplink';
 import InitialIcon from '../components/common/InitialIcon';
 import EmptyState from '../components/common/EmptyState';
+import { rs, rp } from '../utils/responsive';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Settlement'>;
 
@@ -58,7 +59,7 @@ export default function SettlementScreen({ route }: Props) {
             <View style={styles.card}>
               <View style={styles.cardHeader}>
                 <View style={styles.memberBox}>
-                  <InitialIcon name={fromMember.name} color={fromMember.color} size={44} />
+                  <InitialIcon name={fromMember.name} color={fromMember.color} size={rp(44)} />
                   <Text style={styles.memberName}>{fromMember.name}</Text>
                 </View>
                 <View style={styles.arrowBox}>
@@ -66,7 +67,7 @@ export default function SettlementScreen({ route }: Props) {
                   <Text style={styles.amount}>{amount}</Text>
                 </View>
                 <View style={styles.memberBox}>
-                  <InitialIcon name={toMember.name} color={toMember.color} size={44} />
+                  <InitialIcon name={toMember.name} color={toMember.color} size={rp(44)} />
                   <Text style={styles.memberName}>{toMember.name}</Text>
                 </View>
               </View>
@@ -94,31 +95,31 @@ export default function SettlementScreen({ route }: Props) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
   flex: { flex: 1 },
-  list: { padding: 16, gap: 12, paddingBottom: 40 },
+  list: { padding: rp(16), gap: rp(12), paddingBottom: rp(40) },
   shareBtn: {
-    backgroundColor: Colors.success, borderRadius: 12, padding: 14,
-    alignItems: 'center', marginBottom: 12,
+    backgroundColor: Colors.success, borderRadius: rp(12), padding: rp(14),
+    alignItems: 'center', marginBottom: rp(12),
   },
-  shareBtnText: { fontSize: 16, fontWeight: '700', color: '#FFF' },
+  shareBtnText: { fontSize: rs(16), fontWeight: '700', color: '#FFF' },
   card: {
-    backgroundColor: Colors.surface, borderRadius: 14, padding: 16,
+    backgroundColor: Colors.surface, borderRadius: rp(14), padding: rp(16),
     shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 8, shadowOffset: { width: 0, height: 2 },
     elevation: 2,
   },
   cardHeader: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: rp(14),
   },
-  memberBox: { alignItems: 'center', gap: 6, minWidth: 70 },
-  memberName: { fontSize: 13, color: Colors.text, fontWeight: '600', textAlign: 'center' },
+  memberBox: { alignItems: 'center', gap: rp(6), minWidth: rp(70) },
+  memberName: { fontSize: rs(13), color: Colors.text, fontWeight: '600', textAlign: 'center' },
   arrowBox: { alignItems: 'center', flex: 1 },
-  arrow: { fontSize: 24, color: Colors.textSecondary },
-  amount: { fontSize: 18, fontWeight: '800', color: Colors.primary, marginTop: 2 },
-  payBtns: { flexDirection: 'row', gap: 8 },
+  arrow: { fontSize: rs(24), color: Colors.textSecondary },
+  amount: { fontSize: rs(18), fontWeight: '800', color: Colors.primary, marginTop: rp(2) },
+  payBtns: { flexDirection: 'row', gap: rp(8) },
   payBtn: {
     flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    gap: 4, backgroundColor: Colors.background, borderRadius: 10, padding: 10,
+    gap: rp(4), backgroundColor: Colors.background, borderRadius: rp(10), padding: rp(10),
     borderWidth: 1, borderColor: Colors.border,
   },
-  payBtnEmoji: { fontSize: 16 },
-  payBtnLabel: { fontSize: 13, fontWeight: '600', color: Colors.text },
+  payBtnEmoji: { fontSize: rs(16) },
+  payBtnLabel: { fontSize: rs(13), fontWeight: '600', color: Colors.text },
 });

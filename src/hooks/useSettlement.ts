@@ -6,8 +6,10 @@ import { Transfer } from '../types';
 
 export function useSettlement(groupId: string): Transfer[] {
   const group = useGroupStore((s) => s.groups.find((g) => g.id === groupId));
-  const expenses = useExpenseStore((s) => s.expenses.filter((e) => e.groupId === groupId));
-  const rates = useExpenseStore((s) => s.exchangeRates.filter((r) => r.groupId === groupId));
+  const allExpenses = useExpenseStore((s) => s.expenses);
+  const expenses = allExpenses.filter((e) => e.groupId === groupId);
+  const allRates = useExpenseStore((s) => s.exchangeRates);
+  const rates = allRates.filter((r) => r.groupId === groupId);
 
   return useMemo(() => {
     if (!group) return [];

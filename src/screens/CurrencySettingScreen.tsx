@@ -8,14 +8,17 @@ import { useGroupStore } from '../store/groupStore';
 import { useExpenseStore } from '../store/expenseStore';
 import { Colors } from '../constants/colors';
 import { getCurrencyInfo } from '../constants/currencies';
+import { rs, rp } from '../utils/responsive';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'CurrencySetting'>;
 
 export default function CurrencySettingScreen({ route }: Props) {
   const { groupId } = route.params;
   const group = useGroupStore((s) => s.groups.find((g) => g.id === groupId));
-  const expenses = useExpenseStore((s) => s.expenses.filter((e) => e.groupId === groupId));
-  const rates = useExpenseStore((s) => s.exchangeRates.filter((r) => r.groupId === groupId));
+  const allExpenses = useExpenseStore((s) => s.expenses);
+  const expenses = allExpenses.filter((e) => e.groupId === groupId);
+  const allRates = useExpenseStore((s) => s.exchangeRates);
+  const rates = allRates.filter((r) => r.groupId === groupId);
   const setExchangeRate = useExpenseStore((s) => s.setExchangeRate);
   const [rateInputs, setRateInputs] = useState<Record<string, string>>({});
 
@@ -98,30 +101,30 @@ export default function CurrencySettingScreen({ route }: Props) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.background },
-  content: { padding: 16, gap: 12 },
-  hint: { fontSize: 13, color: Colors.textSecondary, marginBottom: 4 },
-  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 40 },
-  emptyEmoji: { fontSize: 48, marginBottom: 16 },
-  emptyTitle: { fontSize: 18, fontWeight: '600', color: Colors.text },
-  emptySub: { fontSize: 14, color: Colors.textSecondary, textAlign: 'center', marginTop: 8 },
+  content: { padding: rp(16), gap: rp(12) },
+  hint: { fontSize: rs(13), color: Colors.textSecondary, marginBottom: rp(4) },
+  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: rp(40) },
+  emptyEmoji: { fontSize: rs(48), marginBottom: rp(16) },
+  emptyTitle: { fontSize: rs(18), fontWeight: '600', color: Colors.text },
+  emptySub: { fontSize: rs(14), color: Colors.textSecondary, textAlign: 'center', marginTop: rp(8) },
   rateCard: {
-    backgroundColor: Colors.surface, borderRadius: 14, padding: 16,
+    backgroundColor: Colors.surface, borderRadius: rp(14), padding: rp(16),
     shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 6, shadowOffset: { width: 0, height: 1 },
     elevation: 1,
   },
-  rateHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
-  fromCurrency: { fontSize: 18, fontWeight: '700', color: Colors.text },
-  arrow: { fontSize: 16, color: Colors.textSecondary },
-  toCurrency: { fontSize: 18, fontWeight: '700', color: Colors.primary },
-  rateLabel: { fontSize: 13, color: Colors.textSecondary, marginBottom: 10 },
-  rateInputRow: { flexDirection: 'row', gap: 8 },
+  rateHeader: { flexDirection: 'row', alignItems: 'center', gap: rp(8), marginBottom: rp(8) },
+  fromCurrency: { fontSize: rs(18), fontWeight: '700', color: Colors.text },
+  arrow: { fontSize: rs(16), color: Colors.textSecondary },
+  toCurrency: { fontSize: rs(18), fontWeight: '700', color: Colors.primary },
+  rateLabel: { fontSize: rs(13), color: Colors.textSecondary, marginBottom: rp(10) },
+  rateInputRow: { flexDirection: 'row', gap: rp(8) },
   rateInput: {
-    flex: 1, backgroundColor: Colors.background, borderRadius: 10, padding: 12,
-    fontSize: 16, color: Colors.text, borderWidth: 1, borderColor: Colors.border,
+    flex: 1, backgroundColor: Colors.background, borderRadius: rp(10), padding: rp(12),
+    fontSize: rs(16), color: Colors.text, borderWidth: 1, borderColor: Colors.border,
   },
   saveBtn: {
-    backgroundColor: Colors.primary, borderRadius: 10, paddingHorizontal: 20, justifyContent: 'center',
+    backgroundColor: Colors.primary, borderRadius: rp(10), paddingHorizontal: rp(20), justifyContent: 'center',
   },
-  saveBtnText: { color: '#FFF', fontWeight: '700', fontSize: 15 },
-  savedRate: { fontSize: 12, color: Colors.success, marginTop: 8 },
+  saveBtnText: { color: '#FFF', fontWeight: '700', fontSize: rs(15) },
+  savedRate: { fontSize: rs(12), color: Colors.success, marginTop: rp(8) },
 });
